@@ -21,6 +21,8 @@ $dictionary = array(
     'ZIGBEEDEV_UNSUPPORTED_COPY' => 'Нажмите на поле ниже, чтобы скопировать данные.',
     'ZIGBEEDEV_COPIED' => 'Текст скопирован в буфер обмена.',
     'ZIGBEEDEV_ALL_SUPPORTED' => 'Все найденные устройства должны полностью поддерживаться.',
+    'ZIGBEEDEV_MQTT_HOST' => 'Хост MQTT:',
+    'ZIGBEEDEV_MQTT_PORT' => 'Порт MQTT:',
 );
 
 foreach ($dictionary as $k=>$v)
