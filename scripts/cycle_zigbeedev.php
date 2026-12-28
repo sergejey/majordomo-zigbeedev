@@ -15,7 +15,7 @@ include_once(DIR_MODULES . 'zigbeedev/zigbeedev.class.php');
 $zigbeedev_module = new zigbeedev();
 $zigbeedev_module->getConfig();
 
-echo date("H:i:s") . " running " . basename(__FILE__) . PHP_EOL;
+echo date("H:i:s") . " " . $zigbeedev_module->t('ZIGBEEDEV_LOG_CYCLE_START', 'running') . " " . basename(__FILE__) . PHP_EOL;
 
 $client_name = "MajorDoMo Zigbeedev";
 $client_name = $client_name . ' (#' . uniqid() . ')';
@@ -61,14 +61,14 @@ $zigbeedev_module->refreshDevices();
 
 $query_list = explode(',', $query);
 $total = count($query_list);
-echo date('H:i:s') . " Topics to watch: $query (Total: $total)\n";
+echo date('H:i:s') . " " . sprintf($zigbeedev_module->t('ZIGBEEDEV_LOG_TOPICS_TO_WATCH', 'Topics to watch: %s (Total: %s)'), $query, $total) . "\n";
 for ($i = 0; $i < $total; $i++) {
     $path = trim($query_list[$i]);
-    echo date('H:i:s') . " Path: $path\n";
+    echo date('H:i:s') . " " . sprintf($zigbeedev_module->t('ZIGBEEDEV_LOG_PATH', 'Path: %s'), $path) . "\n";
     $topics[$path] = array("qos" => 0, "function" => "procmsg");
 }
 foreach ($topics as $k => $v) {
-    echo date('H:i:s') . " Subscribing to: $k  \n";
+    echo date('H:i:s') . " " . sprintf($zigbeedev_module->t('ZIGBEEDEV_LOG_SUBSCRIBING', 'Subscribing to: %s'), $k) . "  \n";
     $rec = array($k => $v);
     $mqtt_client->subscribe($rec, 0);
 }
@@ -147,7 +147,7 @@ function procmsg($topic, $msg) {
     if ($latest_msg==$new_msg) return;
     $latest_msg=$new_msg;
     if (!isset($topic) || !isset($msg)) return false;
-    echo date("Y-m-d H:i:s") . " Received from {$topic} ($did, $from_hub): $msg\n";
+    echo date("Y-m-d H:i:s") . " " . sprintf($zigbeedev_module->t('ZIGBEEDEV_LOG_RECEIVED', 'Received from %s (%s, %s): %s'), $topic, $did, $from_hub, $msg) . "\n";
     if (function_exists('callAPI')) {
         callAPI('/api/module/zigbeedev','POST',array('topic'=>$topic,'did'=>$did, 'msg'=>$msg,'hub'=>$from_hub));
     } else {
@@ -155,4 +155,4 @@ function procmsg($topic, $msg) {
     }
 }
 
-DebMes("Unexpected close of cycle: " . basename(__FILE__));
+DebMes(sprintf($zigbeedev_module->t('ZIGBEEDEV_LOG_CYCLE_CLOSED', 'Unexpected close of cycle: %s'), basename(__FILE__)));

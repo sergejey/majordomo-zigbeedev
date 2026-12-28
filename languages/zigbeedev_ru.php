@@ -21,6 +21,14 @@ $dictionary = array(
     'ZIGBEEDEV_UNSUPPORTED_COPY' => 'Нажмите на поле ниже, чтобы скопировать данные.',
     'ZIGBEEDEV_COPIED' => 'Текст скопирован в буфер обмена.',
     'ZIGBEEDEV_ALL_SUPPORTED' => 'Все найденные устройства должны полностью поддерживаться.',
+    'ZIGBEEDEV_MQTT_HOST' => 'Хост MQTT:',
+    'ZIGBEEDEV_MQTT_PORT' => 'Порт MQTT:',
+	'ZIGBEEDEV_LOG_CYCLE_START' => 'запущен',
+	'ZIGBEEDEV_LOG_TOPICS_TO_WATCH' => 'Отслеживаемые топики: %s (Всего: %s)',
+	'ZIGBEEDEV_LOG_PATH' => 'Путь: %s',
+	'ZIGBEEDEV_LOG_SUBSCRIBING' => 'Подписка на: %s',
+	'ZIGBEEDEV_LOG_RECEIVED' => 'Получено из %s (%s, %s): %s',
+	'ZIGBEEDEV_LOG_CYCLE_CLOSED' => 'Неожиданное завершение цикла: %s',
 );
 
 foreach ($dictionary as $k=>$v)
