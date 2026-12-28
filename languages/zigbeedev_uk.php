@@ -23,6 +23,12 @@ $dictionary = array(
     'ZIGBEEDEV_ALL_SUPPORTED' => 'Усі знайдені пристрої мають повністю підтримуватися.',
     'ZIGBEEDEV_MQTT_HOST' => 'Хост MQTT:',
     'ZIGBEEDEV_MQTT_PORT' => 'Порт MQTT:',
+	'ZIGBEEDEV_LOG_CYCLE_START' => 'запущено',
+	'ZIGBEEDEV_LOG_TOPICS_TO_WATCH' => 'Відстежувані топіки: %s (Усього: %s)',
+	'ZIGBEEDEV_LOG_PATH' => 'Шлях: %s',
+	'ZIGBEEDEV_LOG_SUBSCRIBING' => 'Підписка на: %s',
+	'ZIGBEEDEV_LOG_RECEIVED' => 'Отримано з %s (%s, %s): %s',
+	'ZIGBEEDEV_LOG_CYCLE_CLOSED' => 'Неочікуване завершення циклу: %s',
 );
 
 foreach ($dictionary as $k=>$v)
